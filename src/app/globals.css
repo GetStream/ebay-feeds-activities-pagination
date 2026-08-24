@@ -1,26 +1,142 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ebay-blue: #3665f3;
+  --color-ebay-blue-dark: #2b52c4;
+  --color-ebay-ink: #191919;
+  --color-ebay-muted: #707070;
+  --color-ebay-line: #e5e5e5;
+  --color-ebay-green: #067d62;
+  --color-ebay-red: #c7511f;
+  --font-sans: "Market Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ebay-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  /* keep the fixed pager pill from covering the last line of the footer */
+  padding-bottom: 4.5rem;
+}
+
+/* eBay uses a 1px underline that only appears on hover for most links. */
+.ebay-link {
+  color: var(--color-ebay-blue);
+}
+.ebay-link:hover {
+  text-decoration: underline;
+}
+
+/* Hide the horizontal scrollbar on the "Similar items" rail. */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Cross-fade applied when the pager swaps to another listing. */
+@keyframes ebay-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-enter {
+  animation: ebay-page-in 260ms ease-out;
+}
+
+/* ---- Comments ---- */
+
+@keyframes auth-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.auth-modal-enter {
+  animation: auth-modal-in 180ms ease-out;
+}
+
+/* Heart: squash-and-stretch pop when a like lands. */
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  25% { transform: scale(0.82); }
+  55% { transform: scale(1.32); }
+  75% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+.heart-pop {
+  animation: heart-pop 460ms cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+
+/* Sparks radiating out of the heart, each rotated by its own --angle. */
+@keyframes heart-spark {
+  0% { opacity: 0; transform: rotate(var(--angle)) translateY(0) scale(0.35); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--angle)) translateY(-15px) scale(1); }
+}
+.heart-spark {
+  animation: heart-spark 520ms ease-out forwards;
+}
+
+/* Soft ring that expands once behind the heart. */
+@keyframes heart-ring {
+  0% { opacity: 0.55; transform: scale(0.4); }
+  100% { opacity: 0; transform: scale(2.1); }
+}
+.heart-ring {
+  animation: heart-ring 520ms ease-out forwards;
+}
+
+@keyframes comment-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.comment-enter {
+  animation: comment-in 240ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-pop,
+  .heart-spark,
+  .heart-ring,
+  .comment-enter,
+  .auth-modal-enter,
+  .page-enter {
+    animation: none !important;
+  }
+}
+
+/* Tailwind v4's preflight leaves buttons on the browser default (`cursor: default`),
+   so interactive elements need it back. Text inputs keep their caret cursor. */
+button,
+select,
+summary,
+a[href],
+[role="button"],
+input[type="checkbox"],
+input[type="radio"],
+input[type="file"] {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
 }
